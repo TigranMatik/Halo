@@ -1,0 +1,52 @@
+name: Halo
+options:
+  bundleIdPrefix: tiko
+  deploymentTarget:
+    macOS: "15.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: N7KNLMFGTQ
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.11.1
+targets:
+  Halo:
+    type: application
+    platform: macOS
+    sources: [Sources/Halo, Resources/Assets.xcassets]
+    dependencies:
+      - package: Sparkle
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleName: Halo
+        CFBundleDisplayName: Halo
+        CFBundleShortVersionString: "0.4"
+        CFBundleVersion: "4"
+        LSUIElement: true
+        SUFeedURL: https://github.com/TigranMatik/Halo/releases/latest/download/appcast.xml
+        SUPublicEDKey: EqdC4Sl+153VPkp0ylJVt9LPDrowEHr02Ph/orQ8sCQ=
+        SUEnableAutomaticChecks: true
+        CFBundleURLTypes:
+          - CFBundleURLName: tiko.halo.spotify
+            CFBundleURLSchemes: [halo-spotify]
+        LSApplicationCategoryType: public.app-category.productivity
+        NSLocationUsageDescription: Halo uses your location to show the weather where you are.
+        NSLocationWhenInUseUsageDescription: Halo uses your location to show the weather where you are.
+        NSAppleEventsUsageDescription: Halo asks Finder to move apps you choose to the Trash, and controls Spotify from its mini player.
+    entitlements:
+      path: Support/Halo.entitlements
+      properties:
+        com.apple.developer.weatherkit: true
+        com.apple.security.automation.apple-events: true
+        com.apple.security.personal-information.location: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tiko.halo
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_IDENTITY: Apple Development
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
