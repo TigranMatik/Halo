@@ -33,10 +33,12 @@ done
 [[ -d $OUT/app/Halo.app ]] || { cat $OUT/notary.log; exit 1; }
 xcrun stapler validate $OUT/app/Halo.app
 spctl -a -vv $OUT/app/Halo.app
-mkdir $OUT/dmg
-cp -R $OUT/app/Halo.app $OUT/dmg/
-ln -s /Applications $OUT/dmg/Applications
-hdiutil create -volname Halo -srcfolder $OUT/dmg -format UDZO -quiet build/release/Halo.dmg
+# Packed outside the project folder: iCloud tags files on the Desktop, which breaks the signature.
+DMG=$(mktemp -d)
+ditto --norsrc --noextattr $OUT/app/Halo.app $DMG/Halo.app
+codesign --verify --deep --strict $DMG/Halo.app
+ln -s /Applications $DMG/Applications
+hdiutil create -volname Halo -srcfolder $DMG -format UDZO -quiet build/release/Halo.dmg
 VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" $OUT/app/Halo.app/Contents/Info.plist)
 .build/xcode/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_appcast \
   --download-url-prefix "https://github.com/TigranMatik/Halo/releases/download/v$VERSION/" build/release
